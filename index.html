@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hearing Access Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>Hearing Access Hub</h2>
+    <p>AI Accessibility Platform</p>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#captions">Live Captions</a>
+        <a href="#avatar">AI Avatar</a>
+        <a href="#alerts">Sound Alerts</a>
+        <a href="#history">History</a>
+        <a href="#settings">Settings</a>
+    </nav>
+
+    <button id="themeBtn">Toggle Dark Mode</button>
+</aside>
+
+<main>
+    <header id="dashboard">
+        <h1>Accessibility Dashboard</h1>
+        <p>Smart communication for everyone</p>
+    </header>
+
+    <div class="stats">
+        <div class="stat">
+            <span>Microphone</span>
+            <h3 id="micStatus">Offline</h3>
+        </div>
+        <div class="stat">
+            <span>Captions</span>
+            <h3 id="captionCount">0</h3>
+        </div>
+        <div class="stat">
+            <span>Avatar</span>
+            <h3 id="avatarStatus">Ready</h3>
+        </div>
+    </div>
+
+    <section id="captions">
+        <h2>Live Speech to Text</h2>
+
+        <select id="language">
+            <option value="en-IN">English (India)</option>
+            <option value="en-US">English (US)</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="te-IN">Telugu</option>
+        </select>
+
+        <div class="actions">
+            <button id="startBtn">Start Listening</button>
+            <button id="stopBtn" class="danger">Stop</button>
+            <button id="clearBtn" class="secondary">Clear</button>
+        </div>
+
+        <div class="meter">
+            <div id="meterFill"></div>
+        </div>
+
+        <div id="captionBox" aria-live="polite">
+            Your live captions will appear here...
+        </div>
+    </section>
+
+    <section id="avatar">
+        <h2>Interactive Speaking Avatar</h2>
+
+        <div class="avatar-stage">
+            <div class="character" id="character">
+                <div class="hair"></div>
+                <div class="face">
+                    <div class="eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="nose"></div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="body"></div>
+            </div>
+            <p id="avatarMessage">Avatar is ready</p>
+        </div>
+
+        <textarea id="message"
+        placeholder="Type a message for the avatar to speak..."></textarea>
+
+        <select id="voiceSelect">
+            <option value="">Default Voice</option>
+        </select>
+
+        <div class="actions">
+            <button id="speakBtn">Speak Message</button>
+            <button id="stopSpeakBtn" class="danger">Stop Voice</button>
+        </div>
+
+        <h3>Quick Messages</h3>
+
+        <div class="actions">
+            <button class="quick" data-text="Please speak slowly.">Speak Slowly</button>
+            <button class="quick" data-text="Please repeat that.">Repeat</button>
+            <button class="quick" data-text="Thank you for your help.">Thank You</button>
+            <button class="quick" data-text="I need assistance.">Need Help</button>
+        </div>
+    </section>
+
+    <section id="alerts">
+        <h2>Smart Sound Alerts</h2>
+        <p>Detect loud sounds using microphone input.</p>
+
+        <div id="alertBox" role="status">
+            Sound monitoring is inactive.
+        </div>
+
+        <div class="actions">
+            <button id="soundStart">Enable Sound Alert</button>
+            <button id="soundStop" class="secondary">Disable</button>
+        </div>
+
+        <h3>Emergency Communication</h3>
+
+        <button id="emergencyBtn" class="danger">
+            Emergency Alert
+        </button>
+
+        <div id="emergencyBox" hidden>
+            <h2>Emergency! I need help.</h2>
+            <button id="dismissBtn">Dismiss</button>
+        </div>
+    </section>
+
+    <section id="history">
+        <h2>Conversation History</h2>
+
+        <ul id="historyList"></ul>
+
+        <div class="actions">
+            <button id="downloadBtn">Download Transcript</button>
+            <button id="deleteHistory" class="danger">Clear History</button>
+        </div>
+    </section>
+
+    <section id="settings">
+        <h2>Accessibility Settings</h2>
+
+        <label for="fontSize">Caption Font Size</label>
+        <input type="range" id="fontSize" min="16" max="48" value="24">
+
+        <label for="captionColor">Caption Color</label>
+        <input type="color" id="captionColor" value="#17365d">
+
+        <label class="check">
+            <input type="checkbox" id="contrast">
+            High Contrast Mode
+        </label>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
